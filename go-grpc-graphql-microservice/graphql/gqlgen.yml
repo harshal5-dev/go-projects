@@ -1,0 +1,8 @@
+schema: schema.graphql
+
+models:
+  Account:
+    model: github.com/harshal5-dev/go-projects/go-grpc-graphql-microservice/graphql.Account
+    fields:
+      orders:
+        resolver: true
