@@ -1,0 +1,35 @@
+
+syntax = "proto3";
+
+package user.v1;
+
+option go_package = "user-service/gen/user/v1;userv1";
+
+message User {
+  string id = 1;
+  string full_name = 2;
+  string email = 3;
+  int64 created_at_unix = 4;
+}
+
+message GetUserRequest {
+  string id = 1;
+}
+
+message GetUserResponse {
+  User user = 1;
+}
+
+message CreateUserRequest {
+  string full_name = 1;
+  string email = 2;
+}
+
+message CreateUserResponse {
+  User user = 1;
+}
+
+service UserRegistry {
+  rpc GetUser(GetUserRequest) returns (GetUserResponse);
+  rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
+}
